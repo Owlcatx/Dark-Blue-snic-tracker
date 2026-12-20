@@ -29,7 +29,6 @@ footer{flex:none;background:var(--footer);padding:10px 13px 12px;border-top:1px 
 .legend{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 13px;font-size:11px;line-height:1.25;color:#b4c5d4;margin:0 2px 10px}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .line{display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--red)}
-.line.dash{background:repeating-linear-gradient(to right,var(--red) 0 6px,transparent 6px 9px)}
 .line.g{background:var(--green)}.line.b{background:var(--blue)}.line.p{background:var(--purple)}
 .controls{display:grid;grid-template-columns:1.14fr 1fr 1fr .85fr;gap:8px}
 button{min-height:45px;border:0;border-radius:13px;background:#19232d;color:#cbd8e5;font:700 12px -apple-system,BlinkMacSystemFont,sans-serif;white-space:nowrap;padding:8px 5px;touch-action:manipulation;cursor:pointer}
@@ -48,7 +47,7 @@ button:focus-visible{outline:2px solid #92c1ff;outline-offset:2px}
 </header>
 <main id="map" aria-label="Dark Blue snow route map"></main>
 <footer aria-label="Map controls">
- <div class="legend" id="legend"><span><i class="line"></i>P1 not done</span><span><i class="line dash"></i>P2 not done</span><span><i class="line g"></i>1 pass</span><span><i class="line b"></i>2 pass</span><span><i class="line p"></i>3+ pass</span></div>
+ <div class="legend" id="legend"><span><i class="line"></i>Not done</span><span><i class="line g"></i>1 pass</span><span><i class="line b"></i>2 pass</span><span><i class="line p"></i>3+ pass</span></div>
  <div id="notice" role="status" hidden></div>
  <div class="controls"><button id="track" class="primary">Start GPS</button><button id="follow" aria-pressed="false">Follow: off</button><button id="fit">Full route</button><button id="reset">Reset</button></div>
 </footer>
