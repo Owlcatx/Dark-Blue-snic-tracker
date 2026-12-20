@@ -29,7 +29,7 @@ footer{flex:none;background:var(--footer);padding:10px 13px 12px;border-top:1px 
 .legend{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 13px;font-size:11px;line-height:1.25;color:#b4c5d4;margin:0 2px 10px}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .line{display:inline-block;width:18px;height:5px;border-radius:3px;background:var(--red)}
-.line.dash{background:radial-gradient(circle,var(--red) 2px,transparent 2.4px) left center/7px 5px repeat-x}
+.line.dash{background:repeating-linear-gradient(to right,var(--red) 0 6px,transparent 6px 9px)}
 .line.g{background:var(--green)}.line.b{background:var(--blue)}.line.p{background:var(--purple)}
 .controls{display:grid;grid-template-columns:1.14fr 1fr 1fr .85fr;gap:8px}
 button{min-height:45px;border:0;border-radius:13px;background:#19232d;color:#cbd8e5;font:700 12px -apple-system,BlinkMacSystemFont,sans-serif;white-space:nowrap;padding:8px 5px;touch-action:manipulation;cursor:pointer}
@@ -222,13 +222,13 @@ function flush(force=false){
   if(!group||!cells.length)continue;
   group.clearLayers();
   const priority=route.priority||1;
-  // Draw consecutive same-colour cells as a single run so dotted roads stay dotted even when zoomed out.
+  // Draw consecutive same-colour cells as a single run so dashed roads stay dashed even when zoomed out.
   let run=[],last=-1;
   function drawRun(){
    if(run.length<2)return;
    const color=colorFor(priority,last),renderer=renderers[priority];
    if(priority===2){
-    L.polyline(run,{renderer,color,weight:4,opacity:.98,dashArray:'0.1 7',lineCap:'round',lineJoin:'round',interactive:false}).addTo(group);
+    L.polyline(run,{renderer,color,weight:4,opacity:.98,dashArray:'10 7',lineCap:'butt',lineJoin:'round',interactive:false}).addTo(group);
    }else L.polyline(run,{renderer,color,weight:7,opacity:.96,lineCap:'butt',lineJoin:'round',interactive:false}).addTo(group);
   }
   for(const c of cells){const n=engine.passes(c);if(n!==last){drawRun();run=c.coords.slice();last=n}else run.push(...c.coords.slice(1))}
