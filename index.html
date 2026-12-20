@@ -228,7 +228,7 @@ function flush(force=false){
    if(run.length<2)return;
    const color=colorFor(priority,last),renderer=renderers[priority];
    if(priority===2){
-    L.polyline(run,{renderer,color,weight:4,opacity:.98,dashArray:'10 7',lineCap:'butt',lineJoin:'round',interactive:false}).addTo(group);
+    L.polyline(run,{renderer,color,weight:7,opacity:.96,dashArray:'10 7',lineCap:'butt',lineJoin:'round',interactive:false}).addTo(group);
    }else L.polyline(run,{renderer,color,weight:7,opacity:.96,lineCap:'butt',lineJoin:'round',interactive:false}).addTo(group);
   }
   for(const c of cells){const n=engine.passes(c);if(n!==last){drawRun();run=c.coords.slice();last=n}else run.push(...c.coords.slice(1))}
